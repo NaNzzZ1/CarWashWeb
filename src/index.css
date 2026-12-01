@@ -14,22 +14,22 @@ html {
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #ffffff;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #161513;
+  color: #efe9de;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
   overflow-x: hidden;
   /* iOS momentum scroll for any scrollable regions */
   -webkit-overflow-scrolling: touch;
 }
 
-::selection { background-color: #d4af37; color: #0a0a0a; }
+::selection { background-color: #d4af37; color: #12110f; }
 
 /* ──────── Scrollbar (macOS / Chromium / Edge) ──────── */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+::-webkit-scrollbar-track { background: #12110f; }
+::-webkit-scrollbar-thumb { background: #302d29; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #8a847a; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -51,13 +51,12 @@ input, select, textarea, button {
   /* CRITICAL: prevent iOS Safari from zooming on input focus.
      iOS zooms if font-size < 16px. Use 16px on every form field. */
   font-size: 16px;
-  border-radius: 0;
 }
 
 select {
   /* Restore native dropdown chevron on iOS, since appearance:none
      hides it on Safari but other browsers still need a chevron. */
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a847a' stroke-width='1.5'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1.25rem;
@@ -84,18 +83,6 @@ input[type='time']::-webkit-calendar-picker-indicator:hover {
   --sar: env(safe-area-inset-right, 0px);
 }
 
-/* ──────── Backdrop filter fallback for older Safari ──────── */
-.backdrop-blur-fallback {
-  /* Browsers without backdrop-filter still get a solid background */
-  background-color: rgba(10, 10, 10, 0.97);
-}
-
-/* ──────── macOS Safari: sticky hover suppression on touch ──────── */
-@media (hover: none) {
-  .group-hover\:scale-110:hover { transform: none; }
-  .group-hover\:opacity-100:hover { opacity: 0; }
-}
-
 /* ──────── Mobile keyboard avoidance helper ──────── */
 /* When iOS keyboard opens, ensure the form scrolls into view */
 input:focus, textarea:focus, select:focus {
@@ -105,4 +92,9 @@ input:focus, textarea:focus, select:focus {
 /* ──────── Dark-mode color-scheme for native form controls ──────── */
 :root {
   color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }

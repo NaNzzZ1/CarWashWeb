@@ -10,7 +10,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp'
 
 function App() {
   return (
-    <div className="min-h-screen bg-charcoal-950 text-white overflow-x-hidden">
+    <div className="min-h-screen bg-bay-900 text-fg font-sans overflow-x-hidden">
       <Navbar />
       <main>
         <Hero />

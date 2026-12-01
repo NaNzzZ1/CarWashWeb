@@ -1,4 +1,4 @@
-# Bight Auto Spa
+# Bright Auto Spa
 
 Website booking cuci mobil & motor premium. Built with React + Vite + Tailwind CSS.
 

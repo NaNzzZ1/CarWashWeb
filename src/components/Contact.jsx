@@ -1,112 +1,67 @@
-import { WHATSAPP_BASE_URL, BUSINESS_INFO } from '../config'
+import { WHATSAPP_BASE_URL, WHATSAPP_DISPLAY, BUSINESS_INFO } from '../config'
+import { Icon, SectionHeader, btnPrimary, container, sectionPad, WhatsAppGlyph } from '../ui'
+
+const contactInfo = [
+  { icon: 'mapPin', label: 'Alamat', value: BUSINESS_INFO.address },
+  { icon: 'message', label: 'WhatsApp', value: WHATSAPP_DISPLAY, href: WHATSAPP_BASE_URL, mono: true },
+  { icon: 'clock', label: 'Jam buka', value: `${BUSINESS_INFO.operatingDays}, ${BUSINESS_INFO.operatingTime}` },
+]
 
 function Contact() {
-  const contactInfo = [
-    {
-      icon: '📍',
-      label: 'Alamat',
-      value: BUSINESS_INFO.address,
-      type: 'text',
-    },
-    {
-      icon: '💬',
-      label: 'WhatsApp',
-      value: '+62 111-111-1111',
-      type: 'link',
-      href: WHATSAPP_BASE_URL,
-    },
-    {
-      icon: '🕐',
-      label: 'Jam Operasional',
-      value: BUSINESS_INFO.operatingHours,
-      type: 'text',
-    },
-    {
-      icon: '📸',
-      label: 'Instagram',
-      value: BUSINESS_INFO.instagramHandle,
-      type: 'link',
-      href: BUSINESS_INFO.instagram,
-    },
-  ]
-
-  const handleWhatsAppClick = () => {
-    window.open(WHATSAPP_BASE_URL, '_blank', 'noopener,noreferrer')
-  }
-
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-charcoal-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 animate-fade-in">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            Hubungi <span className="text-gold">Kami</span>
-          </h2>
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Kami siap melayani Anda. Jangan ragu untuk menghubungi kami kapan saja.
-          </p>
-        </div>
+    <section id="contact" className={`${sectionPad} bg-bay-900`}>
+      <div className={container}>
+        <SectionHeader
+          eyebrow="Kontak"
+          title="Datang langsung atau tanya dulu"
+          lead="Kami buka setiap hari. Untuk booking dan pertanyaan layanan, chat WhatsApp paling cepat"
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {/* LEFT: Contact Info Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-slide-up">
-            {contactInfo.map((item, index) => {
-              const isLink = item.type === 'link'
-              const CardContent = (
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 rounded-2xl border border-line bg-bay-850 overflow-hidden">
+            {contactInfo.map((item, i) => {
+              const body = (
                 <>
-                  <div className="text-3xl mb-3">{item.icon}</div>
-                  <div className="text-gray-400 text-sm uppercase tracking-wider">
-                    {item.label}
-                  </div>
-                  <div
-                    className={`text-white font-semibold mt-1 break-words ${
-                      isLink ? 'hover:text-gold transition-colors duration-300' : ''
-                    }`}
-                  >
-                    {item.value}
+                  <Icon name={item.icon} className="text-fg-3 mt-0.5" />
+                  <div className="min-w-0">
+                    <div className="text-sm text-fg-3">{item.label}</div>
+                    <div className={`mt-1 text-fg break-words ${item.mono ? 'font-mono text-[15px] tabular-nums' : 'text-base'}`}>
+                      {item.value}
+                    </div>
                   </div>
                 </>
               )
-
-              if (isLink) {
-                return (
-                  <a
-                    key={index}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-6 hover:border-gold/50 transition-all duration-300"
-                  >
-                    {CardContent}
-                  </a>
-                )
-              }
-
+              const cell = `flex gap-3 p-6 border-line ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''}`
               return (
-                <div
-                  key={index}
-                  className="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-6 hover:border-gold/50 transition-all duration-300"
-                >
-                  {CardContent}
-                </div>
+                <li key={item.label} className="contents">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${cell} hover:bg-bay-800/70 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold/60`}
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={cell}>{body}</div>
+                  )}
+                </li>
               )
             })}
-          </div>
+          </ul>
 
-          {/* RIGHT: CTA Card */}
-          <div className="bg-gradient-to-br from-gold/10 via-charcoal-800 to-charcoal-800 border border-gold/30 rounded-2xl p-8 sm:p-10 flex flex-col justify-center animate-slide-up shadow-2xl shadow-black/50">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white">
-              Siap Membersihkan Kendaraan Anda?
-            </h3>
-            <p className="text-gray-300 mt-4">
-              Hubungi kami sekarang untuk booking atau konsultasi layanan.
-            </p>
-            <button
-              type="button"
-              onClick={handleWhatsAppClick}
-              className="bg-gold hover:bg-gold-light text-charcoal-950 font-bold py-4 rounded-full mt-6 transition-all duration-300 shadow-2xl shadow-black/50"
-            >
-              Chat WhatsApp Sekarang
-            </button>
+          <div className="flex flex-col justify-between gap-8 rounded-2xl border border-line bg-bay-850 p-8">
+            <div>
+              <h3 className="text-2xl font-medium tracking-[-0.01em] text-fg">Booking atau konsultasi</h3>
+              <p className="mt-3 text-[15px] leading-6 text-fg-2">
+                Kirim pesan untuk memesan jadwal atau menanyakan layanan yang cocok untuk kendaraan Anda
+              </p>
+            </div>
+            <a href={WHATSAPP_BASE_URL} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} self-start`}>
+              <WhatsAppGlyph size={16} />
+              Chat WhatsApp
+            </a>
           </div>
         </div>
       </div>
